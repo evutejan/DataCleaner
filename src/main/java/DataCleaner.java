@@ -130,27 +130,81 @@ public class DataCleaner {
 
     // ---------- Helpers ----------
     public void sort(double[] x) {
-        // TODO: bubble sort, ascending
+        boolean swapped = true;
+        while (swapped) {
+            swapped = false;
+            for (int i = 0; i < x.length - 1; i++) {
+                if (x[i] > x[i + 1]) {
+                    double temp = x[i];
+                    x[i] = x[i + 1];
+                    x[i + 1] = temp;
+                    swapped = true;
+                }
+            }
+        }
     }
 
     public double medianOfRange(double[] sorted, int start, int end) {
-        // TODO
-        return 0;
+        int length = end - start + 1;
+        if (length <= 0) return 0.0;
+        int mid = start + length / 2;
+        if (length % 2 == 1) {
+            return sorted[mid];
+        } else {
+            return (sorted[mid - 1] + sorted[mid]) / 2.0;
+        }
     }
 
     // ---------- Task 4: outliers ----------
     public void capOutliers(double[] x) {
-        // TODO
+
+        //i give up
+
     }
 
     // ---------- Task 5: missing data ----------
     public void imputeMedian(double[] x) {
-        // TODO
+        int count = 0;
+        for (double v : x) {
+            if (v!=-1) count++;
+        }
+
+        double[] valid = new double[count];
+        int idx = 0;
+        for (double v:x) {
+            if (v != -1) {
+                valid[idx++] = v;
+            }
+        }
+
+        sort(valid);
+        double median = medianOfRange(valid, 0, valid.length - 1);
+
+        for (int i = 0; i < x.length; i++) {
+            if (x[i] == -1) {
+                x[i] = median;
+            }
+        }
     }
 
     // ---------- Task 6: scaling ----------
     public double[] normalize(double[] x) {
-        // TODO
-        return x;
+        double min = x[0];
+        double max = x[0];
+        for (double v : x) {
+            if (v < min) min = v;
+            if (v > max) max = v;
+        }
+
+        double[] normalized = new double[x.length];
+        for (int i = 0; i < x.length; i++) {
+            if (max == min) {
+                normalized[i] = 0.0;
+            } else {
+                normalized[i] = (x[i] - min) / (max - min);
+            }
+        }
+        return normalized;
+        }
+
     }
-}

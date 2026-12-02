@@ -1,0 +1,17 @@
+1. 102: Height was in units of feet, which needed conversion to centimeters
+103: Steps contained an extreme outlier
+104: Sleep data was invalid, which was imputed using the median sleep value
+109: Steps contained inconsistent formatting, which needed parsing into a clean numerical format
+110: The label column had a typo issue , which was corrected by the classification rule
+2. Duplicate rows artificially skew the distribution of the dataset. If duplicates are left in place,
+they give redundant weight to certain values during statistical calculations, leading to skewed imputation
+values and incorrect outlier boundaries.
+3. Capping was a practical compromise. Keeping the value unchanged would heavily distort the normalization
+range and skew any machine learning model sensitive to extreme values. Deleting the entire row would result
+in a loss of valid labels and other useful features.
+4. The median is robust to skewed distributions and outliers, whereas the mean is easily pulled by
+extreme values.
+5. Distance-based models like k-NN calculate Euclidean distance across features. Since the steps feature
+ranges in the thousands and the sleep feature ranges between 0 and 24, the steps column would completely
+dominate the distance calculation. Normalization ensures both features have an equal weight, giving both
+sleep and steps fair representation.
